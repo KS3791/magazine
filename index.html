@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Nexus Daily | Your Source for News</title>
+    <style>
+        /* --- CSS Goes Here (See Section 2) --- */
+        /* Reset & Basics */
+        /* Reset & Basics */
+:root {
+    --primary-color: #A00000; /* Deep Red for attention */
+    --secondary-color: #000000; /* Black for text */
+    --bg-light: #f9f9f9;
+    --text-gray: #555;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', serif;
+}
+
+body { line-height: 1.6; background-color: white; color: var(--secondary-color); }
+a { text-decoration: none; color: var(--primary-color); }
+ul { list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+section { padding: 40px 0; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Header & Navigation (Using Flexbox) */
+header {
+    background: white;
+    border-bottom: 3px solid var(--primary-color);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.logo { font-size: 2.5rem; font-weight: bold; font-family: 'Times New Roman', serif; color: var(--secondary-color); }
+nav a {
+    margin-left: 20px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-gray);
+    transition: color 0.3s;
+}
+nav a:hover { color: var(--primary-color); }
+.nav-cta { background: var(--primary-color); color: white !important; padding: 8px 15px; border-radius: 4px; }
+.nav-cta:hover { background: #800000; }
+
+/* Article Sections */
+.section-title {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+    color: var(--secondary-color);
+}
+
+/* Featured Article Layout (Using Flexbox) */
+.main-feature {
+    display: flex;
+    gap: 30px;
+    border: 1px solid #eee;
+    padding: 20px;
+    align-items: flex-start;
+}
+.main-feature img { 
+    flex-shrink: 0;
+    width: 50%; 
+    height: 300px; 
+    object-fit: cover;
+}
+.feature-content h3 { font-size: 2rem; margin-bottom: 15px; color: var(--primary-color); }
+.summary { color: var(--text-gray); margin-bottom: 20px; }
+
+/* Article Grid (Using CSS Grid) */
+.article-grid {
+    display: grid;
+    /* Two columns for smaller screens, three for large */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+    gap: 30px;
+}
+.article-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    background: var(--bg-light);
+    transition: box-shadow 0.3s;
+}
+.article-card:hover { box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.article-card img { height: 200px; object-fit: cover; margin-bottom: 15px; }
+.article-card h4 { font-size: 1.5rem; margin-bottom: 10px; }
+.category { 
+    display: inline-block;
+    background: var(--primary-color);
+    color: white;
+    padding: 3px 8px;
+    font-size: 0.8rem;
+    margin-top: 10px;
+}
+
+/* Subscription Box */
+#subscribe {
+    background: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 60px 0;
+}
+.subscribe-box { max-width: 600px; margin: 0 auto; }
+.subscribe-box h3 { font-size: 2rem; margin-bottom: 10px; }
+.subscribe-box p { margin-bottom: 20px; }
+#subscribe-form { display: flex; gap: 10px; }
+#email-input {
+    flex-grow: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+.submit-btn {
+    background: var(--secondary-color);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.submit-btn:hover { background: #333; }
+#message-area { margin-top: 15px; font-weight: bold; }
+.message-hidden { visibility: hidden; }
+
+/* Footer */
+footer {
+    background: var(--secondary-color);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+/* Basic Responsiveness for smaller screens */
+@media (max-width: 768px) {
+    header { flex-direction: column; gap: 15px; }
+    nav { flex-wrap: wrap; justify-content: center; }
+    .logo { margin-bottom: 10px; }
+    .main-feature { flex-direction: column; }
+    .main-feature img { width: 100%; height: auto; }
+    #subscribe-form { flex-direction: column; }
+    .submit-btn { width: 100%; }
+}
+:root {
+    --primary-color: #A00000; /* Deep Red for attention */
+    --secondary-color: #000000; /* Black for text */
+    --bg-light: #f9f9f9;
+    --text-gray: #555;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', serif;
+}
+
+body { line-height: 1.6; background-color: white; color: var(--secondary-color); }
+a { text-decoration: none; color: var(--primary-color); }
+ul { list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+section { padding: 40px 0; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Header & Navigation (Using Flexbox) */
+header {
+    background: white;
+    border-bottom: 3px solid var(--primary-color);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.logo { font-size: 2.5rem; font-weight: bold; font-family: 'Times New Roman', serif; color: var(--secondary-color); }
+nav a {
+    margin-left: 20px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-gray);
+    transition: color 0.3s;
+}
+nav a:hover { color: var(--primary-color); }
+.nav-cta { background: var(--primary-color); color: white !important; padding: 8px 15px; border-radius: 4px; }
+.nav-cta:hover { background: #800000; }
+
+/* Article Sections */
+.section-title {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+    color: var(--secondary-color);
+}
+
+/* Featured Article Layout (Using Flexbox) */
+.main-feature {
+    display: flex;
+    gap: 30px;
+    border: 1px solid #eee;
+    padding: 20px;
+    align-items: flex-start;
+}
+.main-feature img { 
+    flex-shrink: 0;
+    width: 50%; 
+    height: 300px; 
+    object-fit: cover;
+}
+.feature-content h3 { font-size: 2rem; margin-bottom: 15px; color: var(--primary-color); }
+.summary { color: var(--text-gray); margin-bottom: 20px; }
+
+/* Article Grid (Using CSS Grid) */
+.article-grid {
+    display: grid;
+    /* Two columns for smaller screens, three for large */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+    gap: 30px;
+}
+.article-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    background: var(--bg-light);
+    transition: box-shadow 0.3s;
+}
+.article-card:hover { box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.article-card img { height: 200px; object-fit: cover; margin-bottom: 15px; }
+.article-card h4 { font-size: 1.5rem; margin-bottom: 10px; }
+.category { 
+    display: inline-block;
+    background: var(--primary-color);
+    color: white;
+    padding: 3px 8px;
+    font-size: 0.8rem;
+    margin-top: 10px;
+}
+
+/* Subscription Box */
+#subscribe {
+    background: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 60px 0;
+}
+.subscribe-box { max-width: 600px; margin: 0 auto; }
+.subscribe-box h3 { font-size: 2rem; margin-bottom: 10px; }
+.subscribe-box p { margin-bottom: 20px; }
+#subscribe-form { display: flex; gap: 10px; }
+#email-input {
+    flex-grow: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+.submit-btn {
+    background: var(--secondary-color);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.submit-btn:hover { background: #333; }
+#message-area { margin-top: 15px; font-weight: bold; }
+.message-hidden { visibility: hidden; }
+
+/* Footer */
+footer {
+    background: var(--secondary-color);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+/* Basic Responsiveness for smaller screens */
+@media (max-width: 768px) {
+    header { flex-direction: column; gap: 15px; }
+    nav { flex-wrap: wrap; justify-content: center; }
+    .logo { margin-bottom: 10px; }
+    .main-feature { flex-direction: column; }
+    .main-feature img { width: 100%; height: auto; }
+    #subscribe-form { flex-direction: column; }
+    .submit-btn { width: 100%; }
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">The Nexus Daily</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#featured">Featured</a>
+            <a href="#politics">Politics</a>
+            <a href="#tech">Technology</a>
+            <a href="#culture">Culture</a>
+            <a href="#subscribe" class="nav-cta">Subscribe</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        
+        <section id="featured" class="hero-article">
+            <h2 class="section-title">Featured Article</h2>
+            <article class="main-feature">
+                <img src="https://cosmoscience.in/wp-content/uploads/2025/01/Solar-flare.jpg" alt="Solar flares photo">
+                <div class="feature-content">
+                    <h3>The Great Solar Boom: Renewable Energy Hits Record Highs Globally</h3>
+                    <p class="summary">Analysis: Investment in sustainable infrastructure has dramatically outperformed expectations this quarter, driven by new government incentives and a spike in consumer demand for solar technology. Experts warn that grid stability is the next big hurdle...</p>
+                    <a href="#" class="read-more">Continue Reading &rarr;</a>
+                </div>
+            </article>
+        </section>
+
+        <section id="politics">
+            <h2 class="section-title">Global Politics</h2>
+            <div class="article-grid">
+                <article class="article-card">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.Bu9dYc6wt6u8URq3Ex_G8gHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Handshake">
+                    <h4>Diplomacy Returns: Summit Concludes with Historic Trade Deal</h4>
+                    <p>Leaders from three continents finalized a groundbreaking agreement...</p>
+                    <span class="category">Politics</span>
+                </article>
+                <article class="article-card">
+                    <img src="https://img.freepik.com/premium-photo/india-polling-station-with-many-voting-booths-election-concept-3d-illustration_764664-34291.jpg?w=2000" alt="Election Booth">
+                    <h4>Local Elections See Record Youth Turnout</h4>
+                    <p>New data suggests a massive shift in voter demographics...</p>
+                    <span class="category">Politics</span>
+                </article>
+            </div>
+        </section>
+        
+        <section id="tech">
+            <h2 class="section-title">Cutting-Edge Technology</h2>
+            <div class="article-grid">
+                <article class="article-card">
+                    <img src="https://as1.ftcdn.net/v2/jpg/02/90/23/74/1000_F_290237490_TSOa1KZr44QoBa6U667Mehnehc4RmOA6.jpg" alt="Code on Screen">
+                    <h4>AI Language Models Achieve Near-Human Creativity</h4>
+                    <p>A new benchmark test reveals surprising generative capabilities...</p>
+                    <span class="category">Tech</span>
+                </article>
+                <article class="article-card">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80" alt="VR Headset">
+                    <h4>The Metaverse Headache: Why VR Adoption is Still Slow</h4>
+                    <p>High equipment costs and motion sickness are primary barriers...</p>
+                    <span class="category">Tech</span>
+                </article>
+            </div>
+        </section>
+
+        <section id="subscribe">
+            <div class="subscribe-box">
+                <h3>Unlock Premium Content</h3>
+                <p>Get unlimited access to deep dives, exclusive reports, and zero ads.</p>
+                <form id="subscribe-form">
+                    <input type="email" id="email-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="submit-btn">Subscribe Now</button>
+                    <p id="message-area" class="message-hidden"></p>
+                </form>
+            </div>
+        </section>
+
+    </div> <footer>
+        <p>&copy; 2023 The Nexus Daily. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // --- JavaScript Goes Here (See Section 3) ---
+        document.getElementById('subscribe-form').addEventListener('submit', function(event) {
+    // Prevent the form from submitting and reloading the page
+    event.preventDefault();
+
+    const emailInput = document.getElementById('email-input');
+    const messageArea = document.getElementById('message-area');
+    
+    // Simple validation (though 'required' in HTML handles most)
+    if (emailInput.value.length > 5) {
+        // Update the message text and make it visible
+        messageArea.textContent = `Subscription confirmed for: ${emailInput.value}! Welcome to the team.`;
+        messageArea.classList.remove('message-hidden');
+        
+        // Clear the input field
+        emailInput.value = '';
+    } else {
+        messageArea.textContent = 'Please enter a valid email address.';
+        messageArea.classList.remove('message-hidden');
+    }
+    
+    // Hide the message again after 5 seconds
+    setTimeout(() => {
+        messageArea.classList.add('message-hidden');
+        messageArea.textContent = ''; // Clear content
+    }, 5000); 
+});
+    </script>
+</body>
+</html>
